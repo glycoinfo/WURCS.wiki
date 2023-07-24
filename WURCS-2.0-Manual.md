@@ -3,5 +3,5 @@ Version 2.0
 
 - Overview
   - [Theoretical considerations](Theoretical-consideration)
-  - About WURCS
+  - [About WURCS](About-WURCS)
 - Definitions 
