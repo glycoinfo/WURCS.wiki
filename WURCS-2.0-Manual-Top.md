@@ -2,6 +2,6 @@
 Version 2.0
 
 - Overview
-  - Theoretical considerations
+  - [Theoretical considerations](WURCS 2.0 Manual Theoretical consideration)
   - About WURCS
 - Definitions 
