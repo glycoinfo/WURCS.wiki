@@ -1,0 +1,4 @@
+# Theoretical considerations
+<img src="https://github.com/wurcs/WorkingGroup/assets/8349356/0967268c-cb56-449e-847f-40599df382aa" width="720px">
+
+A generic schema of a complex carbohydrate sequence. **A** Squares represent vertices, arrows symbolize directed edges. Carbohydrate sequences may contain repeating units with non-stoichiometric modification (STA), multiple connections between vertices, cyclic subgraphs, alternative residue declarations and fuzzily defined capping unit locations. **B** More detailed representation of **A** in WURCS. Squares are backbones of monosaccharides and circles are modifications connected backbones. In WURCS representation, an edge can link only between a backbone and a modification. So that the linkage between two backbones, such as glycosidic linkage, must be represented by one modification and at least two edges. **C** Legend of **B**.
