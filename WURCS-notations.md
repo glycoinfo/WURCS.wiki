@@ -150,7 +150,7 @@ If the **Probability Range** precedes **LIP**, the probability indicates that th
 
 The probability value is represented as a decimal fraction, with no zero in the whole number position, e.g. `0.333` is represented as `.333`.  A question mark `?` is used for an unknown probability value.
 
-### Alternative GLIP
+### Alternative LIP
 If alternative linkage positions are possible, **Alternative LIP** is used instead of **LIP**.  For **Alternative LIP**, each candidate **LIP** is separated by a vertical bar `|` as follows:
 `<Alternative LIP>`: `<LIP #1>` `|` `<LIP #2>` `|` ... `|` `<LIP #n>`
 
