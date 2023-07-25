@@ -92,13 +92,26 @@ A **UniqueRES** is the **ResidueCode** enclosed in square brackets `[` and `]` a
 
 `<ResidueCode>`: `<BackboneCode>` `_` `<MOD #1>` `_` `<MOD #2>` `_` ... `_` `<MOD #n>`
 
+### BackboneCode
 **BackboneCode** represents the backbone structure of the monosaccharide residue and is composed of **SkeletonCode** and **Anomeric Information**, described above, separated by a hyphen `-` as follows:
+
 `<BackboneCode>`: `<SkeletonCode>` `-` `<Anomeric Information>`
 
+### SkeletonCode
 **SkeletonCode** represents a backbone carbon chain structure and is a sequence of **CarbonDescriptors**.
 
+More detailed definitions are described in [WURCS components#SkeletonCode](https://github.com/wurcs/WorkingGroup/wiki/WURCS-components#skeletoncode).
+
 ### CarbonDescriptor
-**CarbonDescriptor** represents a carbon on the backbone carbon chain as a character (See [CarbonDescriptor notation](CarbonDescriptor-notation)).
+**CarbonDescriptor** represents a carbon on the backbone carbon chain as a character.
+
+More detailed definitions are described in [WURCS components#CarbonDescriptor](https://github.com/wurcs/WorkingGroup/wiki/WURCS-components#carbondescriptor).
+
+### Anomeric Information
+**Anomeric Information** represents the position and stereochemistry of an anomeric center. 
+
+Detailed definitions are described in [WURCS components#Anomeric Information](https://github.com/wurcs/WorkingGroup/wiki/WURCS-components#anomeric-information).
+
 
 ### MOD
 **MOD** represents a substituent modifying a backbone and is composed of **LIPs** and a **MAP**, where each **LIP** is separated by a hyphen `-` followed by **MAP** as follows:
@@ -115,7 +128,7 @@ A **UniqueRES** is the **ResidueCode** enclosed in square brackets `[` and `]` a
 ### MAP
 **MAP** represents the atomic group of the modification.  A position connected to backbone carbon on the modification is also included in the **MAP**, representing as an asterisk `*`.  The **MAP** have two or more asterisks when the modification has multiple positions to the backbone carbons. If the positions can be distinguished each other, **Star Indice**s must be added followed by the asterisks for indexing.
 
-The string is sorted according to its own algorithm (See [WURCS components#MAP](WURCS-components)).
+More detailed definitions are described in [WURCS components#MAP](https://github.com/wurcs/WorkingGroup/wiki/WURCS-components#map).
 
 ### LIN List
 The **LIN List** section is composed of a list of **LINs** separated by an underscore `_` as follows:
