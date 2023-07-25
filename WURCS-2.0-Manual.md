@@ -6,3 +6,4 @@ Version 2.0
   - [About WURCS](About-WURCS)
 - Definitions
   - [WURCS notations](WURCS-notations)
+  - [WURCS components](WURCS-components)
