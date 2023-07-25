@@ -14,7 +14,7 @@ In order to represent monosaccharide structures of unknown carbon chain length, 
 Currently, only one **CarbonDescriptor** can be in the `<` and `>` for some reasons on the implementaion.
 
 ## CarbonDescriptor
-A **CarbonDescriptor** represents the condition of connectivity and stereochemistry on a backbone carbon. In particular, we defined a classification method to represent the condition of (potential) carbonyl groups in **CarbonDescriptor** manner. This resulted in definitions to the **CarbonDescriptor** list (described in detail in [Appendix](Appendix/List-of-CarbonDescriptor)).
+A **CarbonDescriptor** represents the condition of connectivity and stereochemistry on a backbone carbon. In particular, we defined a classification method to represent the condition of (potential) carbonyl groups in **CarbonDescriptor** manner. This resulted in definitions to the **CarbonDescriptor** list (described in detail in [Appendix](List-of-CarbonDescriptor)).
 Our classification was performed based on the following terms: (1) whether it is a backbone carbon of a monosaccharide, (2) the position of the backbone carbon, (3) whether the backbone carbon has hydrogen(s), (4) connectivity between the backbone carbon and the neighboring atoms, (5) stereochemistry and geometrical isomerism of backbone carbons connected by double bond, (6) whether the backbone carbon is anomeric.
 Details regarding this classification are described in the Appendix.  Table 3.2-1 lists the common CarbonDescriptors defined in WURCS 2.0 as a result of this classification.
 
