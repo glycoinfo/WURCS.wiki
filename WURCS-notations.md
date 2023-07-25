@@ -24,8 +24,8 @@ Each section in WURCS 2.0 is composed their components as follows.
                 L <Star Index>
                <Statistic LIP>
                 L <Probability Range>
-                  L <Upper Probability>
-                  L <Lower Probability>
+                   L <Upper Probability>
+                   L <Lower Probability>
                 L <LIP>
                <Alternative LIP>
                 L <LIP>
