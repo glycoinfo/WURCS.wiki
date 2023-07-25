@@ -115,7 +115,7 @@ A **UniqueRES** is the **ResidueCode** enclosed in square brackets `[` and `]` a
 ### MAP
 **MAP** represents the atomic group of the modification.  A position connected to backbone carbon on the modification is also included in the **MAP**, representing as an asterisk `*`.  The **MAP** have two or more asterisks when the modification has multiple positions to the backbone carbons. If the positions can be distinguished each other, **Star Indice**s must be added followed by the asterisks for indexing.
 
-The string is sorted according to its own algorithm (See [MAP notation](MAP-notation)).
+The string is sorted according to its own algorithm (See [WURCS components#MAP](WURCS-components)).
 
 ### LIN List
 The **LIN List** section is composed of a list of **LINs** separated by an underscore `_` as follows:
