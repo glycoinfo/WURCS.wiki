@@ -125,6 +125,8 @@ Detailed definitions are described in [WURCS components#Anomeric Information](ht
 
 **Position** is the carbon number of the backbone, which is represented either by a positive integer or a question mark `?` indicated as an unknown position.  **Direction** is an alphabetical symbol that represents the comparison of the modifications that are connected to the same backbone carbon. **Star Index** is the index number of backbone carbon indicated by an asterisk `*` in the **MAP** and is represented by a positive integer. **Direction** and **Star Index** are omittable in some cases.
 
+More detailed definitions are described in [WURCS components#LIP/GLIP](https://github.com/wurcs/WorkingGroup/wiki/WURCS-components#lip/glip).
+
 ### MAP
 **MAP** represents the atomic group of the modification.  A position connected to backbone carbon on the modification is also included in the **MAP**, representing as an asterisk `*`.  The **MAP** have two or more asterisks when the modification has multiple positions to the backbone carbons. If the positions can be distinguished each other, **Star Indice**s must be added followed by the asterisks for indexing.
 
