@@ -17,21 +17,43 @@ Each section in WURCS 2.0 is composed their components as follows.
                 L <CarbonDescriptor>
              L <Anomeric Information>
           L <MOD>
-             L <LIP>
+             L <LIP> | <Statistic LIP> | <Alternative LIP>
+               <LIP>
                 L <Position>
                 L <Direction>
                 L <Star Index>
+               <Statistic LIP>
+                L <Probability Range>
+                  L <Upper Probability>
+                  L <Lower Probability>
+                L <LIP>
+               <Alternative LIP>
+                L <LIP>
              L <MAP>
  L <RES Sequence>
     L <RES>
  L <LIN List>
-    L <LIN>
-       L <GLIP>
+    L <LIN> | <Repeated LIN>
+      <LIN>
+       L <GLIP> | <Statistic GLIP> | <Alternative GLIP> | <RES Alternative GLIP>
+         <GLIP>
           L <RES Index>
           L <Position>
           L <Direction>
           L <Star Index>
+         <Statistic GLIP>
+          L <Probability Range>
+          L <GLIP>
+         <Alternative GLIP>
+          L <GLIP>
+         <RES Alternative GLIP>
+          L <Alternative GLIP>
        L <MAP>
+      <Repeated LIN>
+       L <LIN>
+       L <Repeat Count Range>
+          L <Max Repeat Count>
+          L <Min Repeat Count>
 ```
 
 ## Basic format
@@ -76,7 +98,7 @@ A **UniqueRES** is the **ResidueCode** enclosed in square brackets `[` and `]` a
 **SkeletonCode** represents a backbone carbon chain structure and is a sequence of **CarbonDescriptors**.
 
 ### CarbonDescriptor
-**CarbonDescriptor** represents a carbon on the backbone carbon chain as a character (See [CarbonDescriptor](CarbonDescriptor)).
+**CarbonDescriptor** represents a carbon on the backbone carbon chain as a character (See [CarbonDescriptor notation](CarbonDescriptor-notation)).
 
 ### MOD
 **MOD** represents a substituent modifying a backbone and is composed of **LIPs** and a **MAP**, where each **LIP** is separated by a hyphen `-` followed by **MAP** as follows:
@@ -91,9 +113,9 @@ A **UniqueRES** is the **ResidueCode** enclosed in square brackets `[` and `]` a
 **Position** is the carbon number of the backbone, which is represented either by a positive integer or a question mark `?` indicated as an unknown position.  **Direction** is an alphabetical symbol that represents the comparison of the modifications that are connected to the same backbone carbon. **Star Index** is the index number of backbone carbon indicated by an asterisk `*` in the **MAP** and is represented by a positive integer. **Direction** and **Star Index** are omittable in some cases.
 
 ### MAP
-**MAP** represents the atomic group of the modification. The string is sorted by the same algorithm as used in WURCS 1.0.  A position of backbone carbon on the modification is also included in the **MAP**, representing as an asterisk `*`.  If the modification has multiple connections to one or more backbone carbons, corresponding asterisks must be contained in the **MAP**. If the positions can be distinguished each other, **Star Indice**s must be added followed by the asterisks for indexing.
+**MAP** represents the atomic group of the modification.  A position connected to backbone carbon on the modification is also included in the **MAP**, representing as an asterisk `*`.  The **MAP** have two or more asterisks when the modification has multiple positions to the backbone carbons. If the positions can be distinguished each other, **Star Indice**s must be added followed by the asterisks for indexing.
 
-The string is sorted according to its own algorithm (See [MAP algorithm](MAP-algorithm)).
+The string is sorted according to its own algorithm (See [MAP notation](MAP-notation)).
 
 ### LIN List
 The **LIN List** section is composed of a list of **LINs** separated by an underscore `_` as follows:
@@ -111,7 +133,7 @@ A **GLIP** is the same as a **LIP**, except that the connecting modification bri
 
 `<GLIP>`: `<RES Index>` `<Position>` `<Direction>` `<Star Index>`
 
-**RES Index** is the alphabetical index of the corresponding the order of **RES**s, where a = 1, b = 2, etc.  Thus, the components of **LIP** and **GLIP** can be parsed by alternating alphabet and number, greatly reducing the length of the whole string.
+**RES Index** is the alphabetical index of the corresponding the order of **RESs**, where *a* = 1, *b* = 2, etc.  Thus, the components of **LIP** and **GLIP** can be parsed by alternating alphabet and number, greatly reducing the length of the whole string.
 
 ## Formats for ambiguous linkages
 To handle ambiguous linkages, several sections are defined in both WURCS 1.0 and 2.0.
@@ -121,3 +143,56 @@ If the linkage information is represented statistically, **Statistic LIP** is us
 
 `<Statistic LIP>`: `%` `<Probability Range>` `%` `<LIP>` or `<LIP>` `%` `<Probability Range>` `%`
 
+### Probability Range
+If the **Probability Range** precedes **LIP**, the probability indicates that the **LIP** on the backbone side is indefinite, and if it follows **LIP**, the opposite holds.  Within the **Probability Range**, the upper and lower probability values are separated by a hyphen `-`, but these are represented as a single value if they are the same, as follows:
+
+`<Probability Range>`: `<Upper Probability>` `-` `<Lower Probability>` or `<Probability>`
+
+The probability value is represented as a decimal fraction, with no zero in the whole number position, e.g. `0.333` is represented as `.333`.  A question mark `?` is used for an unknown probability value.
+
+### Alternative GLIP
+If alternative linkage positions are possible, **Alternative LIP** is used instead of **LIP**.  For **Alternative LIP**, each candidate **LIP** is separated by a vertical bar `|` as follows:
+`<Alternative LIP>`: `<LIP #1>` `|` `<LIP #2>` `|` ... `|` `<LIP #n>`
+
+**Statistic LIP** and **Alternative LIP** cannot be used together.
+
+### Statistic GLIP / Alternative GLIP
+**Statistic GLIP** and **Alternative GLIP** can also be used in the same way as **Statistic LIP** and **Alternative LIP**, respectively. These are represented as follows:
+
+`<Statistic GLIP>`: `%` `<Probability Range>` `%` `<GLIP>` or `<GLIP>` `%` `<Probability Range>` `%`
+
+`<Alternative GLIP>`: `<GLIP #1>` `|` `<GLIP #2>` `|` ... `|` `<GLIP #n>`
+
+### RES Alternative GLIP
+If **Alternative GLIP** contains linkages toward two or more backbones, **RES Alternative GLIP** is used instead. In the **RES Alternative GLIP** section, curly brackets `{` or `}` are added surrounding **Alternative GLIP** as follows:
+
+`<RES Alternative GLIP>`: `{` `<Alternative GLIP>` or `<Alternative GLIP>` `}`
+
+`{` is added at the beginning to indicate the start of an alternative branch, and `}` at the end to indicate the end.
+
+### Repeated LIN
+If the glycan has a repeating unit, **Repeated LIN** is used instead of **LIN**.  **Repeated LIN** contains the linkage **LIN** between the starting and ending monosaccharides in the repeating unit.  In **Repeated LIN**, the **Repeat Count Range** section is added following the **LIN** separated by a tilde `~` as follows:
+
+`<Repeated LIN>`: `<LIN>` `~` `<Repeat Count Range>`
+
+### Repeat Count Range
+In **Repeat Count Range**, the maximum and minimum count numbers are separated by a colon `:` or a single number is used if they are the same as follows:
+
+`<Repeat Count Range>`: `<Max Repeat Count>` `:` `<Min Repeat Count>` or `<Repeat Count>`
+
+The count number is represented as a positive integer.  `n` is used for an unknown count number.
+
+## Omission rules
+Some of the section can be omitted when the information is obvious from the other structures.
+
+### MOD
+**MOD** is omitted if the substituent is a hydrogen, hydroxyl or carbonyl group.
+
+### MAP
+**MAP** is omitted if it is an ether linkage represented as `*O*`.
+
+### Star Index
+**Star Index** is omitted if the number of **Star Index** is zero `0`.
+
+### Direction
+**Direction** is omitted if it is obvious from **CarbonDescriptor** and **Star Index** is omitted. When the **Star Index** is not omitted but obvious from **CarbonDescriptor**, `n` is used for the **Direction** to serve as a separator between **Position** and **Star Index**. **CarbonDescriptors** when **Direction** is not omitted are `M`, `C`, `c`, `N`, `n`.
