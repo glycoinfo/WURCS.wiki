@@ -156,7 +156,7 @@ Linkage position information is represented by arranging each unit as follows:
 To distinguish each unit without delimiters, only alphabets are used for **RES Index** and **Direction**, and numbers and `?` are used for **Position** and **Star Index**.
 
 ### RES Index
-**RES Index** is identifier of a backbone. A **RES Index** is an order number of the sequence. This is represented by alphabetical numbering methods, e.g. 1 is to be `a`, 2 is to be `b`, and so on. If the number of monosaccharide residues is more than 26, i.e. after lower cases reach `z`, upper cases are used to the next, e.g. 27 is to be `A`, and so on. If the number is more than 52, i.e. after reaching `Z`, lower cases are carried to the next highest digit, e.g. 53 is to be `aa`, and so on. The same hereinafter for each digit like a base 52.
+**RES Index** is identifier of a backbone. A **RES Index** is an order number of the sequence. This is represented by alphabetical numbering methods, e.g. "1" is to be `a`, "2" is to be `b`, and so on. If the number of monosaccharide residues is more than "26", i.e. after lower cases reach `z`, upper cases are used to the next, e.g. "27" is to be `A`, and so on. If the number is more than "52", i.e. after reaching `Z`, lower cases are carried to the next highest digit, e.g. "53" is to be `aa`, and so on. The same hereinafter for each digit like a base "52".
 
 - `a`: 1
 - `b`: 2
