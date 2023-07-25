@@ -112,7 +112,6 @@ More detailed definitions are described in [WURCS components#CarbonDescriptor](h
 
 Detailed definitions are described in [WURCS components#Anomeric Information](https://github.com/wurcs/WorkingGroup/wiki/WURCS-components#anomeric-information).
 
-
 ### MOD
 **MOD** represents a substituent modifying a backbone and is composed of **LIPs** and a **MAP**, where each **LIP** is separated by a hyphen `-` followed by **MAP** as follows:
 
@@ -125,7 +124,7 @@ Detailed definitions are described in [WURCS components#Anomeric Information](ht
 
 **Position** is the carbon number of the backbone, which is represented either by a positive integer or a question mark `?` indicated as an unknown position.  **Direction** is an alphabetical symbol that represents the comparison of the modifications that are connected to the same backbone carbon. **Star Index** is the index number of backbone carbon indicated by an asterisk `*` in the **MAP** and is represented by a positive integer. **Direction** and **Star Index** are omittable in some cases.
 
-More detailed definitions are described in [WURCS components#LIP/GLIP](https://github.com/wurcs/WorkingGroup/wiki/WURCS-components#lip/glip).
+More detailed definitions are described in [WURCS components#LIP/GLIP](https://github.com/wurcs/WorkingGroup/wiki/WURCS-components#lipglip).
 
 ### MAP
 **MAP** represents the atomic group of the modification.  A position connected to backbone carbon on the modification is also included in the **MAP**, representing as an asterisk `*`.  The **MAP** have two or more asterisks when the modification has multiple positions to the backbone carbons. If the positions can be distinguished each other, **Star Indice**s must be added followed by the asterisks for indexing.
@@ -149,6 +148,8 @@ A **GLIP** is the same as a **LIP**, except that the connecting modification bri
 `<GLIP>`: `<RES Index>` `<Position>` `<Direction>` `<Star Index>`
 
 **RES Index** is the alphabetical index of the corresponding the order of **RESs**, where *a* = 1, *b* = 2, etc.  Thus, the components of **LIP** and **GLIP** can be parsed by alternating alphabet and number, greatly reducing the length of the whole string.
+
+More detailed definitions are described in [WURCS components#LIP/GLIP](https://github.com/wurcs/WorkingGroup/wiki/WURCS-components#lipglip).
 
 ## Formats for ambiguous linkages
 To handle ambiguous linkages, several sections are defined in both WURCS 1.0 and 2.0.
