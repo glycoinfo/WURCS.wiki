@@ -6,7 +6,7 @@
 
 ### Unit Count
 **Unit Count** is section for the number of **UniqueRESs**, **RESs** and **LINs**. Each number is separated with `,`. See [Unit Count](WURCS-components#unit-count) for more information.  
-In this case, `1,1,0`, the number of **UniqueRESs** and **RESs** are `1` and the number of **LINs** is `0`, due to the monosaccharide.
+In this case, `1,1,0`, the number of **UniqueRESs** and **RESs** are `1` and the number of **LINs** is `0`, as a monosaccharide.
 
 ### ResidueCode
 **ResidueCode** consists **SkeletonCode** and **MOD** to represent a monosaccharide. In WURCS format, surrounded by parenesis `[` and `]` each other.  
@@ -46,6 +46,14 @@ In this case, it represents additional information as followings:
 ## *N*-Glycan core
 
     WURCS=2.0/3,5,4/[a2122h-1b_1-5_2*NCC/3=O][a1122h-1b_1-5][a1122h-1a_1-5]/1-1-2-3-3/a4-b1_b4-c1_c3-d1_c6-e1
+
+### Unit Count
+In this case, `3,5,4`, the number of **UniqueRESs** is `3`, **RESs** is `5`, and **LINs** is `4`.
+
+These indicate followings:
+- It contains 3 unique monosaccharides
+- There are 5 monosaccharide residues
+- There are 4 linkages
 
 ### Unique RES List
 **Unique RES List** is a list of unique monosaccharide residues represented as **ResidueCode**. It is in the third section separated with `/`. See [UniqueRES](WURCS-notations#uniqueres) for more information.  
