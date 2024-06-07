@@ -21,6 +21,7 @@ The list of **CarbonDescriptors** `a2122h` represents followings:
 - The first carbon atom is anomeric center `a` (i.e. aldose)
 - It contains 4 chiral carbons with stereochemistry patterns `2122` (i.e. configurational prefix as *gluco-*)
 - The last carbon atom has two hydrogens and one single bond substituent
+
 The **Anomeric Information** `-1b` represents followings:
 - The position of anomeric center is `1` (corresponding position of **CarbonDescriptor** `a`)
 - The anomeric symbol is `b` (i.e. beta- anomer)
@@ -31,6 +32,7 @@ In this case, `1-5` and `2*NCC/3=O`.
 
 The **MOD** `_1-5` represents followings:
 - It connects carbon atoms at `1` and `5` (i.e. pyranose as 6-memberd ring containing anomeric center)
+
 The **MOD** `_2*NCC/3=O` represents followings:
 - The substituent replaces hydroxyl group at position `2` (i.e. 2-deoxy)
 - The substituent is represented as `*NCC/3=O` (i.e. N-acetyl group)
