@@ -1,6 +1,6 @@
 # Representations for Basic Structures
 
-## *N*-Acetyl-&beta;-D-glucopyranose (b-D-GlcNAc)
+## *N*-Acetyl-&beta;-D-glucopyranose (&beta;-D-GlcNAc)
 
     WURCS=2.0/1,1,0/[a2122h-1b_1-5_2*NCC/3=O]/1/
 
@@ -48,7 +48,7 @@ In this case, it represents additional information as followings:
 ### Systematic name
 2-Deoxy-2-*N*-acetyl-&beta;-D-*gluco*-hexopyranose
 
-## *N*-Glycolyl-&alpha;-neuraminic acid (a-Neu5Gc)
+## *N*-Glycolyl-&alpha;-neuraminic acid (&alpha;-Neu5Gc)
 
     WURCS=2.0/1,1,0/[Aad22112h-1a_2-6_5*NCC/3=O]/1/
 
