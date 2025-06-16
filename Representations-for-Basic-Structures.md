@@ -50,7 +50,7 @@ In this case, it represents additional information as followings:
 
 ## *N*-Glycolyl-&alpha;-neuraminic acid (&alpha;-Neu5Gc)
 
-    WURCS=2.0/1,1,0/[Aad22112h-1a_2-6_5*NCC/3=O]/1/
+    WURCS=2.0/1,1,0/[Aad22112h-2a_2-6_5*NCC/3=O]/1/
 
 ### ResidueCode
 In this case, `[Aad21122h-2a_2-6_5*NCCO/3=O]`.
